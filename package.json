@@ -9,7 +9,7 @@
     "dev:client": "npm --prefix client run dev",
     "seed": "node server/db/seed.js",
     "create-admin": "node server/scripts/createAdmin.js",
-    "build": "npm --prefix client install && npm --prefix client run build",
+    "build": "npm --prefix client install --include=dev && npm --prefix client run build",
     "lint": "npm --prefix client run lint",
     "test": "node server/tests/api.test.js && node server/tests/audit.test.js",
     "test:integration": "node server/tests/api.test.js",
