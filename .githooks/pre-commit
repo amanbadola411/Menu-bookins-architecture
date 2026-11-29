@@ -1,0 +1,50 @@
+#!/bin/sh
+# Bistro Bella Pre-Commit Quality & Security Gate
+# Automatically triggered before git commits
+
+echo "🔍 [PRE-COMMIT] Starting local security, build, and test verification..."
+
+# 1. Check for staged sensitive files (e.g. .env, database files)
+STAGED_FILES=$(git diff --cached --name-only)
+
+for FILE in $STAGED_FILES; do
+  # Allow non-sensitive example template files
+  if [ "$FILE" = ".env.example" ] || [ "$FILE" = "client/.env.example" ]; then
+    continue
+  fi
+
+  case "$FILE" in
+    *.env*|*.env)
+      echo "❌ [BLOCKED] Attempted to commit sensitive environment file: $FILE"
+      echo "   Environment files with secrets must never be committed to git."
+      echo "   Please unstage this file using: git reset HEAD $FILE"
+      exit 1
+      ;;
+    *.sqlite*|*.db*|*server/data/*|*server/backups/*)
+      echo "❌ [BLOCKED] Attempted to commit database/backup file: $FILE"
+      echo "   Please unstage this file using: git reset HEAD $FILE"
+      exit 1
+      ;;
+  esac
+done
+
+# 2. Verify Client Build
+echo "📦 [PRE-COMMIT] Verifying client build..."
+(npm run build > /dev/null 2>&1) || (npm.cmd run build > /dev/null 2>&1)
+if [ $? -ne 0 ]; then
+  echo "❌ [BLOCKED] Client build failed! Run 'npm run build' to inspect errors."
+  exit 1
+fi
+echo "  ✓ Client build passed."
+
+# 3. Run Automated Tests
+echo "🧪 [PRE-COMMIT] Running automated test suite..."
+(npm test > /dev/null 2>&1) || (npm.cmd test > /dev/null 2>&1)
+if [ $? -ne 0 ]; then
+  echo "❌ [BLOCKED] Tests failed! Run 'npm test' to inspect failures."
+  exit 1
+fi
+echo "  ✓ All automated tests passed."
+
+echo "✅ [PRE-COMMIT] All verification gates passed. Proceeding with commit."
+exit 0

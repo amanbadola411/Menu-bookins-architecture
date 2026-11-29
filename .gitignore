@@ -1,0 +1,42 @@
+# Node dependencies
+node_modules/
+client/node_modules/
+
+# Environment variables & secrets (CRITICAL: NEVER COMMIT SECRETS)
+.env
+.env.*
+!.env.example
+*.env
+*.env.*
+!.env.example
+
+# SQLite Databases, WAL files & Local Storage
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
+server/data/*.sqlite*
+server/data/*.db*
+server/backups/
+
+# Client build output
+dist/
+client/dist/
+
+# Logs & temporary files
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.system_generated/
+scratch/
+coverage/
+
+# OS and IDE configuration files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
