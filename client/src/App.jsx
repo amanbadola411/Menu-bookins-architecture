@@ -1,4 +1,5 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
 import CustomerMenu from './pages/CustomerMenu';
 import BookingDrawer from './components/BookingDrawer';
@@ -248,6 +249,7 @@ export default function App() {
             </div>
           )}
         </Suspense>
+        <Analytics />
       </div>
     );
   }
@@ -274,6 +276,7 @@ export default function App() {
             </div>
           )}
         </Suspense>
+        <Analytics />
       </div>
     );
   }
@@ -544,6 +547,7 @@ export default function App() {
         </div>
       </footer>
 
+      <Analytics />
     </div>
   );
 }
